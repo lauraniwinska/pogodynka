@@ -21,8 +21,8 @@ class Measurement
     #[ORM\Column(type: Types::DATE_MUTABLE)]
     private ?\DateTime $date = null;
 
-    #[ORM\Column]
-    private ?int $temperature = null;
+    #[ORM\Column(type: Types::FLOAT)]
+    private ?float $temperature = null;
 
     #[ORM\Column(length: 255)]
     private ?string $cloudiness = null;
@@ -62,12 +62,24 @@ class Measurement
         return $this;
     }
 
-    public function getTemperature(): ?int
+    public function getTemperature(): ?float
     {
         return $this->temperature;
     }
 
-    public function setTemperature(?int $temperature): static
+    public function getCelsius(): ?float
+    {
+        return $this->getTemperature();
+    }
+
+    public function getFahrenheit(): ?float
+    {
+        $celsius = $this->getCelsius();
+
+        return $celsius === null ? null : ($celsius * 9 / 5) + 32;
+    }
+
+    public function setTemperature(?float $temperature): static
     {
         $this->temperature = $temperature;
 
